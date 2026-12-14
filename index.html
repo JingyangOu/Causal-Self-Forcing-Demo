@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Causal Self Forcing</title>
+  <meta name="description" content="Causal Self Forcing (CSF): causal teachers beat bidirectional teachers in interactive video model distillation.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Causal Self Forcing">
+  <meta property="og:description" content="In distillation, the teacher never generates a video. It only scores the student's.">
+  <meta property="og:image" content="static/videos/promo/poster.jpg">
+  <meta property="og:image:alt" content="Causal Self Forcing over nine interactive video scenes">
+  <link rel="icon" type="image/svg+xml" href="static/images/csf-mark.svg">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body id="top">
+
+<header class="site-header">
+  <div class="header-in">
+    <a href="#top" class="brand"><img class="csf-mark" src="static/images/csf-mark.svg" width="102" height="102" alt=""><span><span class="hero-causal">Causal</span> Self Forcing</span></a>
+    <nav class="header-nav">
+      <a href="#overview">Overview</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#compare">Video Demos</a>
+      <a href="#cite">Citation</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="content">
+    <h1 class="hero-title">
+      <span class="hero-name"><img class="csf-mark" src="static/images/csf-mark.svg" width="102" height="102" alt=""><span><span class="hero-causal">Causal</span> Self Forcing</span></span>
+      <span class="hero-sub">Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation</span>
+    </h1>
+    <p class="hero-authors">
+      <span class="nw"><a href="https://jingyangou.github.io/" target="_blank" rel="noopener">Jingyang Ou</a><sup>1,2</sup></span>
+      <span class="nw"><a href="https://openreview.net/profile?id=~Ziheng_Chen10" target="_blank" rel="noopener">Ziheng Chen</a><sup>2</sup></span>
+      <span class="nw"><a href="https://zhuhz22.github.io/" target="_blank" rel="noopener">Hongzhou Zhu</a><sup>3</sup></span>
+      <span class="nw"><a href="https://openreview.net/profile?id=~Liangyu_Yuan1" target="_blank" rel="noopener">Liangyu Yuan</a><sup>2,4</sup></span>
+      <span class="nw"><a href="https://zju-jiyicheng.github.io/" target="_blank" rel="noopener">Yicheng Ji</a><sup>2,5</sup></span>
+      <span class="nw"><a href="https://openreview.net/profile?id=~Wenbo_Su2" target="_blank" rel="noopener">Wenbo Su</a><sup>2</sup></span>
+      <span class="nw"><a href="https://openreview.net/profile?id=~Bo_Zheng5" target="_blank" rel="noopener">Bo Zheng</a><sup>2</sup></span>
+      <span class="nw"><a href="https://zhenxuan00.github.io/" target="_blank" rel="noopener">Chongxuan Li</a><sup>1</sup></span>
+    </p>
+    <p class="hero-orgs">
+      <span><sup>1</sup>Renmin University of China</span>
+      <span><sup>2</sup>Alibaba Group</span>
+      <span><sup>3</sup>Tsinghua University</span>
+      <span><sup>4</sup>Shanghai Jiao Tong University</span>
+      <span><sup>5</sup>Zhejiang University</span>
+    </p>
+    <div class="res-links">
+      <span class="res-item">
+        <a class="res" href="https://arxiv.org/abs/2611.38678" target="_blank" rel="noopener">
+          <span class="res-icon arxiv" aria-hidden="true"></span>Paper
+        </a>
+      </span>
+      <span class="res-item">
+        <a class="res" href="https://huggingface.co/papers/2611.38678" target="_blank" rel="noopener">
+          <svg class="res-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-7-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>HF Papers
+        </a>
+      </span>
+      <span class="res-item">
+        <a class="res" href="https://github.com/ML-GSAI/Causal-Self-Forcing" target="_blank" rel="noopener">
+          <svg class="res-icon github" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.4-5.5-6A4.7 4.7 0 0 1 5.6 8c-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 3 .1 3.3a4.7 4.7 0 0 1 1.2 3.3c0 4.6-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.6c0 .3.2.7.8.6A12 12 0 0 0 12 .3Z"/></svg>Code
+        </a>
+      </span>
+      <!-- TODO: Link to the weights once released. -->
+      <span class="res-item">
+        <a class="res off" aria-disabled="true">
+          <img class="res-icon huggingface" src="static/images/huggingface.svg" width="256" height="256" alt="">Weights
+        </a>
+        <span class="res-status">coming soon</span>
+      </span>
+    </div>
+  </div>
+
+  <figure class="promo wide" id="promo">
+    <iframe src="https://www.youtube.com/embed/SLS9DVcOQ1U?rel=0&amp;playsinline=1"
+            title="Causal Self Forcing — YouTube video" width="1280" height="720"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <a class="promo-direct" href="https://www.youtube.com/watch?v=SLS9DVcOQ1U" target="_blank" rel="noopener">
+      Watch on YouTube ↗
+    </a>
+  </figure>
+</section>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="block" id="overview">
+  <div class="content wide">
+    <h2>Overview</h2>
+    <div class="overview-grid">
+      <p class="overview-text">
+        Few-step autoregressive video world models are mostly distilled with DMD from <span class="hl bi">bidirectional teachers</span>, which are architecturally mismatched with their
+        causal students. <span class="hl tf">Causal teachers</span> avoid this mismatch, yet have so far yielded weaker
+        students, a gap commonly attributed to their own poor sampling: errors accumulate over autoregressive generation
+        and are thought to pass on to the student. But in DMD the causal teacher never generates videos; it only
+        <span class="hl ours">scores</span> student rollouts. Whereas sampling on clean context accumulates errors,
+        scoring does not have to: such error propagation can be substantially mitigated if the teacher avoids scoring
+        student rollouts under a clean yet drifted context. <b>Causal Self Forcing (CSF)</b> therefore
+        lets a Diffusion-Forcing teacher score on-policy rollouts under a heavily noised history, where rollout errors
+        are masked rather than propagated.
+      </p>
+      <figure class="ov-chart">
+        <figcaption class="ovc-head"><b>WBench overall <span class="ovc-up" title="higher is better">&uarr;</span></b><span>Wan2.2-5B backbone</span></figcaption>
+        <ul class="ovc-rows">
+          <li class="ovc-row ours" style="--v:75.7"><span class="ovc-name"><b>Causal Self Forcing student</b><small>causal DF teacher &middot; 4 steps</small></span><span class="ovc-track" aria-hidden="true"><i></i><em>75.7</em></span></li>
+          <li class="ovc-row bi" style="--v:72.8"><span class="ovc-name"><b>Self Forcing student</b><small>bidirectional teacher &middot; 4 steps</small></span><span class="ovc-track" aria-hidden="true"><i></i><em>72.8</em></span></li>
+          <li class="ovc-row bi" style="--v:70.9"><span class="ovc-name"><b>CausVid student</b><small>bidirectional teacher &middot; 4 steps</small></span><span class="ovc-track" aria-hidden="true"><i></i><em>70.9</em></span></li>
+          <li class="ovc-row tf" style="--v:69.6"><span class="ovc-name"><b>DF teacher</b><small>causal &middot; 50 steps</small></span><span class="ovc-track" aria-hidden="true"><i></i><em>69.6</em></span></li>
+        </ul>
+        <div class="ovc-axis" aria-hidden="true"><span style="--p:0">60</span><span style="--p:25">65</span><span style="--p:50">70</span><span style="--p:75">75</span><span style="--p:100">80</span></div>
+        <div class="sr-only"><table>
+          <caption>WBench overall score, higher is better</caption>
+          <tr><th scope="row">Causal Self Forcing student (causal DF teacher &middot; 4 steps)</th><td>75.7</td></tr>
+          <tr><th scope="row">Self Forcing student (bidirectional teacher &middot; 4 steps)</th><td>72.8</td></tr>
+          <tr><th scope="row">CausVid student (bidirectional teacher &middot; 4 steps)</th><td>70.9</td></tr>
+          <tr><th scope="row">DF teacher (causal &middot; 50 steps)</th><td>69.6</td></tr>
+        </table></div>
+      </figure>
+    </div>
+  </div>
+
+  <figure class="film wide" id="teaser">
+    <div class="film-grid">
+      <div class="vid">
+        <video src="static/videos/teaser/teacher.mp4" muted loop playsinline preload="metadata"></video>
+        <span class="chip-label">DF teacher &middot; 50 steps</span>
+      </div>
+      <div class="vid ours">
+        <video src="static/videos/teaser/student.mp4" muted loop playsinline preload="metadata"></video>
+        <span class="chip-label ours">CSF student &middot; 4 steps</span>
+      </div>
+    </div>
+    <div class="timeline">
+      <button type="button" class="tl-play" aria-label="Pause">❚❚</button>
+      <div class="tl-track">
+        <div class="tl-seg" style="--a:0;--b:4">← turn left</div>
+        <div class="tl-seg" style="--a:4;--b:8">W forward</div>
+        <div class="tl-seg" style="--a:8;--b:12">→ turn right</div>
+        <div class="tl-mark" style="--t:5"><span>5 s training length</span></div>
+        <div class="tl-head"></div>
+      </div>
+      <span class="tl-time">0.0 s</span>
+    </div>
+  </figure>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section class="block band" id="method">
+  <div class="content wide">
+    <div class="sec-head">
+      <h2>Method</h2>
+    </div>
+    <ol class="stages">
+      <li class="stage-card">
+        <span class="stage-k">Stage 1</span>
+        <b>Causal DF Training</b>
+        <p>Camera control and causal Diffusion Forcing are jointly trained on top of a pretrained bidirectional video model.</p>
+      </li>
+      <li class="stage-arrow" aria-hidden="true"></li>
+      <li class="stage-card ours">
+        <span class="stage-k">Stage 2</span>
+        <b>Causal Self Forcing</b>
+        <p>The frozen teacher, the critic and the few-step student are all initialized from the Stage 1 checkpoint.</p>
+      </li>
+    </ol>
+    <p class="method-sub">Inside Stage 2: one generator update step (the critic is updated in alternation)</p>
+    <figure class="figure-card">
+      <img src="static/images/method_overview.svg" alt="Overview of Causal Self Forcing: rollout, diffuse with high noise, causal DF scoring, update" loading="lazy">
+    </figure>
+    <ol class="steps">
+      <li><b>Rollout</b>The few-step causal student generates a video on its own clean history.</li>
+      <li><b>Diffuse</b>Every block gets high noise from the DF pretraining schedule.</li>
+      <li><b>Score</b>The frozen DF teacher and the critic score all blocks in one block-causal pass.</li>
+      <li><b>Update</b>The per-block score difference updates the student.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section class="block" id="results">
+  <div class="content wide">
+    <div class="sec-head">
+      <h2>Results</h2>
+      <p>All Wan2.2-5B methods share the same backbone. On 60&nbsp;s rollouts CSF reaches the highest VBench score,
+        above the larger HY-WorldPlay (8B) and LingBot-World-Fast (14B).</p>
+    </div>
+    <div class="chips" id="result-tabs">
+      <button type="button" class="chip on" data-tab="wbench">WBench</button>
+      <button type="button" class="chip" data-tab="simple">SANA-WM 60 s &middot; simple</button>
+      <button type="button" class="chip" data-tab="hard">SANA-WM 60 s &middot; hard</button>
+    </div>
+    <div class="table-card">
+      <div class="scroll-x"><table class="rtable" id="rtable"></table></div>
+    </div>
+    <p class="note" id="rtable-note"></p>
+  </div>
+</section>
+
+<!-- ============ VIDEO DEMOS ============ -->
+<section class="block band" id="compare">
+  <div class="content wide">
+    <div class="sec-head demo-head">
+      <h2>Video Demos</h2>
+      <div class="chips" id="cmp-backbone" role="group" aria-label="Backbone"></div>
+      <div id="demo-pages" role="group" aria-label="Video pages" hidden></div>
+    </div>
+    <div class="cmp-body" id="cmp-body">
+      <div class="stage" id="stage"></div>
+      <div id="cmp-tools">
+        <div class="cmp-ctl">
+          <button type="button" class="tl-play" id="cmp-play" aria-label="Pause">❚❚</button>
+          <div class="scrub" id="cmp-scrub"><div class="scrub-fill"></div></div>
+          <span class="tl-time" id="cmp-time">0.0 s</span>
+        </div>
+        <div class="scenes" id="scenes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CITATION ============ -->
+<section class="block" id="cite">
+  <div class="content">
+    <div class="sec-head">
+      <h2>Citation</h2>
+    </div>
+    <div class="bib-wrap">
+      <button type="button" class="copy-btn" id="copy-bib" aria-label="Copy BibTeX" title="Copy BibTeX"><svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg><svg class="i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+<pre class="bib" id="bib-text">@article{ou2026csf,
+  title   = {Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers
+             in Interactive Video Model Distillation},
+  author  = {Ou, Jingyang and Chen, Ziheng and Zhu, Hongzhou and Yuan, Liangyu
+             and Ji, Yicheng and Su, Wenbo and Zheng, Bo and Li, Chongxuan},
+  journal = {arXiv preprint arXiv:2611.38678},
+  year    = {2026}
+}</pre>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="content wide footer-in">
+    <span class="brand"><img class="csf-mark" src="static/images/csf-mark.svg" width="102" height="102" alt=""><span><span class="hero-causal">Causal</span> Self Forcing</span></span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script src="static/data/videos.js"></script>
+<script src="static/js/main.js"></script>
+</body>
+</html>

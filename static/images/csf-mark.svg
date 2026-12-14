@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="102" height="102" viewBox="0 0 102 102">
+  <title>Causal Self Forcing</title>
+  <rect x="0" y="0" width="30" height="30" rx="5" fill="#1f978c"/>
+  <rect x="0" y="36" width="30" height="30" rx="5" fill="#8cd0c6"/>
+  <rect x="36" y="36" width="30" height="30" rx="5" fill="#1f978c"/>
+  <rect x="0" y="72" width="30" height="30" rx="5" fill="#c4e7e0"/>
+  <rect x="36" y="72" width="30" height="30" rx="5" fill="#8cd0c6"/>
+  <rect x="72" y="72" width="30" height="30" rx="5" fill="#e07b24"/>
+</svg>
